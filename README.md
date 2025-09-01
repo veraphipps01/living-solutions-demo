@@ -1,46 +1,193 @@
-# Getting Started with Create React App
+# Living Solutions Matching Demo
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A demonstration website that showcases the Living Solutions Network platform by allowing companies and municipalities to answer targeted questions and receive personalized living solution recommendations with connections to appropriate solution providers.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Interactive Assessment**: 5-question diagnostic tool tailored to organization type
+- **Personalized Recommendations**: AI-powered solution matching based on responses
+- **Solution Provider Network**: Connect with verified living solution providers
+- **Lead Capture**: Contact form for follow-up and provider connections
+- **Modern UI/UX**: Clean, responsive design with smooth animations
+- **Mobile-First**: Optimized for all device sizes
 
-### `npm start`
+## Technology Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Frontend**: React.js with TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: React Context API
+- **Form Handling**: React Hook Form with validation
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Routing**: React Router DOM
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+src/
+├── components/          # Reusable UI components
+│   ├── Header.tsx
+│   ├── ProgressBar.tsx
+│   ├── QuestionCard.tsx
+│   ├── SolutionCard.tsx
+│   └── ContactForm.tsx
+├── pages/              # Main application pages
+│   ├── LandingPage.tsx
+│   ├── AssessmentPage.tsx
+│   └── ResultsPage.tsx
+├── contexts/           # React context providers
+│   └── AssessmentContext.tsx
+├── types/              # TypeScript type definitions
+│   └── index.ts
+├── utils/              # Utility functions and data
+│   ├── questions.ts
+│   └── solutionMatching.ts
+└── hooks/              # Custom React hooks
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v16 or higher)
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd green-solutions-demo/frontend
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Start the development server:
+```bash
+npm start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Building for Production
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run build
+```
 
-## Learn More
+## Assessment Flow
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+1. **Landing Page**: Users select their organization type (Company/Municipality)
+2. **Assessment**: 5 targeted questions based on organization type
+3. **Results**: Personalized solution recommendations with match scores
+4. **Contact**: Lead capture form for provider connections
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Solution Matching Algorithm
+
+The system uses a sophisticated matching algorithm that considers:
+
+- **Organization Type Alignment** (20%): Company vs Municipality specific solutions
+- **Challenge Alignment** (40%): Primary sustainability challenge matching
+- **Implementation Capacity** (25%): Preferred implementation approach
+- **Budget Alignment** (15%): Budget situation and cost ranges
+
+## Solution Categories
+
+- **Waste Management**: Organic waste processing, metal recovery, chemical treatment
+- **Energy Efficiency**: LED retrofits, HVAC optimization, smart controls
+- **Renewable Energy**: Solar installations, wind turbines, biomass systems
+- **Water Management**: Treatment systems, efficiency improvements
+- **Building Efficiency**: Retrofits, automation, monitoring systems
+
+## Customization
+
+### Adding New Questions
+
+Edit `src/utils/questions.ts` to add new assessment questions:
+
+```typescript
+{
+  id: 'new_question',
+  text: 'Your question text?',
+  type: 'multiple_choice',
+  options: [
+    { value: 'option1', label: 'Option 1' },
+    { value: 'option2', label: 'Option 2' }
+  ],
+  conditional: { field: 'organizationType', value: 'company' }
+}
+```
+
+### Adding New Solutions
+
+Edit `src/utils/solutionMatching.ts` to add new solutions to the database:
+
+```typescript
+{
+  id: 'new_solution',
+  name: 'Solution Name',
+  description: 'Solution description',
+  category: 'Category',
+  roiMonths: '12-18',
+  costRange: '$50K-$200K',
+  implementationComplexity: 'medium',
+  providers: ['Provider Name'],
+  matchScore: 85,
+  benefits: ['Benefit 1', 'Benefit 2']
+}
+```
+
+### Styling Customization
+
+The project uses Tailwind CSS with a custom green color scheme. Modify `tailwind.config.js` to change colors, fonts, or add custom utilities.
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Install Vercel CLI:
+```bash
+npm i -g vercel
+```
+
+2. Deploy:
+```bash
+vercel --prod
+```
+
+### Netlify
+
+1. Build the project:
+```bash
+npm run build
+```
+
+2. Deploy the `build` folder to Netlify
+
+## Environment Variables
+
+Create a `.env` file for environment-specific configuration:
+
+```env
+REACT_APP_API_URL=your_api_url
+REACT_APP_ANALYTICS_ID=your_analytics_id
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For support or questions, please contact the development team or create an issue in the repository.
